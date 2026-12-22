@@ -13,7 +13,7 @@ client, edit **one config file**, deploy anywhere static hosting works
 ## What's inside
 
 ```
-client-site-template/
+ai-website-template/
 ├── index.html          # the website (hero, services, packages, feedback,
 │                       #  process, FAQ, lead form)
 ├── config.js           # ★ EDIT THIS — all business text/contact/services
