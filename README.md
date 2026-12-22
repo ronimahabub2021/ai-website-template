@@ -42,7 +42,7 @@ ai-website-template/
 4. Update `<title>`/meta in `index.html`, domain in `sitemap.xml`/`robots.txt`.
 5. Change the admin demo password in `admin.html` (`DEMO_PASSWORD`).
 6. Test: open `index.html`, check mobile width, submit the lead form to
-   WhatsApp/Gmail, log in to `admin.html`, edit, preview, export `config.js`.
+   WhatsApp/Gmail, log in to `admin.html`, edit, preview, export `config.js`, and open a missing URL to confirm `404.html` loads.
 7. Deploy — see `docs/DEPLOYMENT.md`. Domain + hosting in the **client's name**.
 8. Hand over with `docs/HANDOVER-CHECKLIST.md` and `docs/CLIENT-GUIDE.md`.
 
