@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Client Site Template</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#171f31;--text:#f4f6fb;--muted:#a7b0c2;--accent:#ff7a1a;--line:#26314a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:920px;margin:auto;padding:1.2rem}h1{font-size:1.6rem}.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin:1rem 0}
+label{display:grid;gap:.3rem;font-weight:600;margin:.7rem 0}input,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.7rem;min-height:46px;width:100%}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:.6rem 1.2rem;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#1a0e02;font-weight:800;cursor:pointer;font:inherit;margin:.25rem .25rem .25rem 0}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.warn{background:#3a2408;color:#ffd9ad;border-radius:12px;padding:.8rem 1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Site Admin</h1>
+<p class="warn"><strong>Demo login only.</strong> Default password: <code>admin123</code> — change it in this file before handover.
+This panel saves edits in <em>this browser</em> (localStorage). It is not real server security:
+anyone with the file can read it. For permanent changes for every visitor, export <code>config.js</code> below and re-deploy.
+Never store API keys or real passwords here.</p>
+
+<section class="card" id="loginCard">
+  <h2>Login</h2>
+  <label>Password<input type="password" id="pw" autocomplete="current-password" placeholder="admin123"></label>
+  <button class="btn" id="loginBtn">Login</button>
+  <p class="muted" id="loginMsg" role="status"></p>
+</section>
+
+<div id="panel" class="hidden">
+  <section class="card">
+    <h2>Business &amp; hero</h2>
+    <div class="grid">
+      <label>Business name<input id="f_name"></label>
+      <label>Tagline<input id="f_tagline"></label>
+      <label>Email<input id="f_email"></label>
+      <label>WhatsApp (digits, country code)<input id="f_whatsapp"></label>
+      <label>Phone display<input id="f_phone"></label>
+      <label>Address<input id="f_address"></label>
+      <label>Hours<input id="f_hours"></label>
+      <label>Logo text<input id="f_logo"></label>
+    </div>
+    <label>Hero title<textarea id="f_heroTitle" rows="2"></textarea></label>
+    <label>Hero subtitle<textarea id="f_heroSub" rows="3"></textarea></label>
+    <label>Demo notice (empty = hide)<input id="f_demo"></label>
+    <button class="btn" id="saveBtn">Save (this browser)</button>
+    <a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener">Preview site</a>
+    <button class="btn btn-ghost" id="resetBtn">Reset to config.js</button>
+    <p class="muted" id="saveMsg" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>Backup / restore / export</h2>
+    <button class="btn" id="exportConfigBtn">Download config.js (permanent)</button>
+    <button class="btn btn-ghost" id="backupBtn">Download backup JSON</button>
+    <label>Restore backup JSON<input type="file" id="restoreFile" accept="application/json"></label>
+    <p class="muted">Workflow: edit here → preview → download <code>config.js</code> → replace the file in the repo/hosting → every visitor sees the change.</p>
+  </section>
+
+  <section class="card">
+    <h2>Advanced: full config JSON</h2>
+    <p class="muted">Services, packages, feedback, process and FAQ live here. Edit carefully — invalid JSON will not save.</p>
+    <label>Config JSON<textarea id="jsonBox" rows="16" spellcheck="false"></textarea></label>
+    <button class="btn" id="saveJsonBtn">Save JSON</button>
+    <p class="muted" id="jsonMsg" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>Leads (this device only)</h2>
+    <p class="muted">Copies of briefs submitted from this browser. Real leads arrive on WhatsApp/email — this list is only a local record.</p>
+    <div id="leadsBox"></div>
+    <button class="btn btn-ghost" id="clearLeadsBtn">Clear leads</button>
+  </section>
+
+  <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+</div>
+</div>
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var DEMO_PASSWORD="admin123"; // CHANGE before handover — demo only, not real security
+var OVERRIDE_KEY="clientSiteConfigOverrideV1", LEADS_KEY="clientSiteLeadsV1";
+function $(id){return document.getElementById(id)}
+function merge(b,o){if(Array.isArray(o)||typeof o!=="object"||o===null)return o;var out=Array.isArray(b)?b.slice():Object.assign({},b);Object.keys(o).forEach(function(k){out[k]=merge(b?b[k]:undefined,o[k])});return out}
+function current(){var cfg=window.SITE_CONFIG||{};try{var r=localStorage.getItem(OVERRIDE_KEY);if(r)cfg=merge(cfg,JSON.parse(r))}catch(e){}return JSON.parse(JSON.stringify(cfg))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fill(){var c=current(),b=c.business||{},h=c.hero||{};
+$("f_name").value=b.name||"";$("f_tagline").value=b.tagline||"";$("f_email").value=b.email||"";
+$("f_whatsapp").value=b.whatsapp||"";$("f_phone").value=b.phoneDisplay||"";$("f_address").value=b.address||"";
+$("f_hours").value=b.hours||"";$("f_logo").value=b.logoText||"";$("f_heroTitle").value=h.title||"";
+$("f_heroSub").value=h.subtitle||"";$("f_demo").value=b.demoNotice||"";
+$("jsonBox").value=JSON.stringify(c,null,2);renderLeads()}
+function renderLeads(){var leads=[];try{leads=JSON.parse(localStorage.getItem(LEADS_KEY)||"[]")}catch(e){}
+$("leadsBox").innerHTML=leads.length?"<table><tr><th>When</th><th>Name</th><th>Contact</th><th>Need</th><th>Details</th></tr>"+
+leads.map(function(l){return"<tr><td>"+esc((l.at||"").slice(0,16).replace("T"," "))+"</td><td>"+esc(l.name)+"</td><td>"+esc(l.contact)+"</td><td>"+esc(l.service)+"</td><td>"+esc(l.message)+"</td></tr>"}).join("")+"</table>"
+:"<p class='muted'>No leads saved on this device yet.</p>"}
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function show(){var ok=sessionStorage.getItem("clientSiteAdmin")==="1";$("loginCard").classList.toggle("hidden",ok);$("panel").classList.toggle("hidden",!ok);if(ok)fill()}
+$("loginBtn").onclick=function(){if($("pw").value===DEMO_PASSWORD){sessionStorage.setItem("clientSiteAdmin","1");show()}else{$("loginMsg").textContent="Wrong password. Demo password is admin123 (change it before handover)."}};
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("loginBtn").click()});
+$("logoutBtn").onclick=function(){sessionStorage.removeItem("clientSiteAdmin");show()};
+$("saveBtn").onclick=function(){var c=current();c.business=Object.assign({},c.business,{name:$("f_name").value,tagline:$("f_tagline").value,email:$("f_email").value,whatsapp:$("f_whatsapp").value.replace(/\D/g,""),phoneDisplay:$("f_phone").value,address:$("f_address").value,hours:$("f_hours").value,logoText:$("f_logo").value,demoNotice:$("f_demo").value});
+c.hero=Object.assign({},c.hero,{title:$("f_heroTitle").value,subtitle:$("f_heroSub").value});
+localStorage.setItem(OVERRIDE_KEY,JSON.stringify(c));$("jsonBox").value=JSON.stringify(c,null,2);
+$("saveMsg").textContent="Saved in this browser. Preview the site, then download config.js to make it permanent."};
+$("resetBtn").onclick=function(){localStorage.removeItem(OVERRIDE_KEY);fill();$("saveMsg").textContent="Reset — site now uses config.js exactly."};
+$("saveJsonBtn").onclick=function(){try{var c=JSON.parse($("jsonBox").value);localStorage.setItem(OVERRIDE_KEY,JSON.stringify(c));fill();$("jsonMsg").textContent="JSON saved in this browser."}catch(e){$("jsonMsg").textContent="Invalid JSON — not saved. "+e.message}};
+$("exportConfigBtn").onclick=function(){download("config.js","window.SITE_CONFIG = "+JSON.stringify(current(),null,2)+";\n","text/javascript")};
+$("backupBtn").onclick=function(){download("site-backup.json",JSON.stringify({config:current(),leads:JSON.parse(localStorage.getItem(LEADS_KEY)||"[]")},null,2),"application/json")};
+$("restoreFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.config)localStorage.setItem(OVERRIDE_KEY,JSON.stringify(d.config));if(d.leads)localStorage.setItem(LEADS_KEY,JSON.stringify(d.leads));fill();alert("Backup restored in this browser.")}catch(e){alert("Could not restore: "+e.message)}};r.readAsText(f)});
+$("clearLeadsBtn").onclick=function(){localStorage.removeItem(LEADS_KEY);renderLeads()};
+show();
+})();
+</script>
+</body>
+</html>

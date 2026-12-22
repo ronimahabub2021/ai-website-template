@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+# Add your sitemap URL after choosing a domain:
+# Sitemap: https://example.com/sitemap.xml

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrightPath Studio — Websites, AI Automation & Training</title>
+<meta name="description" content="Fast, mobile-friendly business website with WhatsApp lead form, admin panel and AI automation. Replace this demo text with your business details in config.js.">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BrightPath Studio — Websites, AI Automation & Training">
+<meta property="og:description" content="Fast, mobile-friendly business website with WhatsApp lead form and admin panel.">
+<meta property="og:image" content="assets/hero.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"BrightPath Studio","description":"Websites, AI automation and training.","email":"hello@example.com"}
+</script>
+</head>
+<body>
+<div class="demo-bar" id="demoBar" role="note"></div>
+<header class="site-header">
+  <a class="logo" href="#top" aria-label="Home"><span id="logoText">BP.</span><strong id="bizName">BrightPath Studio</strong></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#packages">Packages</a><a href="#feedback">Feedback</a>
+    <a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <a class="btn btn-small" href="#contact">Start a Project</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="heroSubtitle"></p>
+      <div class="cta-row">
+        <a class="btn" href="#contact" id="heroPrimary"></a>
+        <a class="btn btn-ghost" href="#services" id="heroSecondary"></a>
+      </div>
+      <p class="trust" id="heroTrust"></p>
+    </div>
+    <img class="hero-img" src="assets/hero.svg" alt="Abstract growth dashboard illustration" width="720" height="520" fetchpriority="high">
+  </section>
+
+  <section id="services" class="section"><h2>Services</h2><div class="grid" id="servicesGrid"></div></section>
+
+  <section id="packages" class="section"><h2>Packages</h2>
+    <p class="muted">Prices are set per project — contact for a written quote. Edit packages in <code>config.js</code> or the admin panel.</p>
+    <div class="grid" id="packagesGrid"></div>
+  </section>
+
+  <section id="feedback" class="section"><h2>Customer feedback</h2><div class="grid" id="feedbackGrid"></div></section>
+
+  <section id="process" class="section"><h2>How we work</h2><div class="grid grid-4" id="processGrid"></div></section>
+
+  <section id="faq" class="section"><h2>FAQ</h2><div id="faqList"></div></section>
+
+  <section id="contact" class="section">
+    <h2>Start with a short brief</h2>
+    <p class="muted">Fill this in and send via WhatsApp or email. Nothing is sent automatically — you press send in WhatsApp/Gmail.</p>
+    <form id="leadForm" novalidate>
+      <label>Your name *<input name="name" required autocomplete="name" placeholder="Your name"></label>
+      <label>Your email or WhatsApp *<input name="contact" required placeholder="01XXXXXXXXX or you@email.com"></label>
+      <label>What do you need?
+        <select name="service" id="serviceSelect"></select></label>
+      <label>Timeline
+        <select name="timeline"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>Just exploring</option></select></label>
+      <label class="full">What should it do? *<textarea name="message" required rows="4" placeholder="Example: I need a website for my shop with WhatsApp ordering…"></textarea></label>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      <div class="cta-row full">
+        <button type="button" class="btn" data-send="whatsapp">Send via WhatsApp</button>
+        <button type="button" class="btn btn-ghost" data-send="gmail">Send via Gmail</button>
+        <button type="button" class="btn btn-ghost" data-send="mail">Use my mail app</button>
+      </div>
+    </form>
+    <div class="contact-chips" id="contactChips"></div>
+  </section>
+</main>
+<footer class="footer">
+  <p><strong id="footName"></strong> · <span id="footTagline"></span></p>
+  <p class="muted" id="footMeta"></p>
+  <p class="muted"><a href="admin.html">Admin</a> · <span id="socialLinks"></span></p>
+</footer>
+<a class="float-wa" id="floatWa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+<div class="sticky-cta"><a class="btn" href="#contact">Start a Project</a></div>
+<script src="config.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>
